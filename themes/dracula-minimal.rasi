@@ -1,0 +1,37 @@
+/* Dracula minimal */
+* {
+    dracula-background: #282a36;
+    dracula-background-alt: #343746;
+    dracula-foreground: #f8f8f2;
+    dracula-purple: #bd93f9;
+    background-color: transparent;
+    text-color: @dracula-foreground;
+}
+
+window {
+    width: 640px;
+    height: 360px;
+    background-color: @dracula-background;
+    border: 1px;
+    border-color: @dracula-purple;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+inputbar {
+    background-color: @dracula-background-alt;
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+listview {
+    columns: 2;
+    lines: 8;
+    flow: horizontal;
+    scrollbar: false;
+}
+
+element selected.normal {
+    background-color: @dracula-purple;
+    text-color: @dracula-background;
+}

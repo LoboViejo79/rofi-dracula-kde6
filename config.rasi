@@ -1,0 +1,13 @@
+configuration {
+    modi: "drun";
+    show-icons: true;
+    icon-theme: "breeze-dark";
+    drun-display-format: "{name}";
+    display-drun: "";
+    matching: "fuzzy";
+    sort: true;
+    terminal: "konsole";
+    font: "JetBrains Mono 11";
+}
+
+@theme "dracula-grid"

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rofi Dracula Grid en KDE Plasma 6 Wayland</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="eyebrow">Aegis Linux · Documentación del proyecto</div>
+    <h1>Rofi <span>Dracula Grid</span><br>en KDE Plasma 6 Wayland</h1>
+    <p class="lead">Guía reproducible para instalar Rofi, usar el modo <code class="inline">drun</code>, mostrar iconos Gruvbox-Plus-Dark, aplicar una cuadrícula Dracula y enlazar el lanzador con KDE.</p>
+    <div class="badges">
+      <span class="badge">KDE Plasma 6</span><span class="badge">Wayland</span>
+      <span class="badge">Arch / CachyOS</span><span class="badge">Rofi</span>
+      <span class="badge">Dracula</span><span class="badge">Gruvbox-Plus-Dark</span>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav>
+  <strong>Índice</strong>
+  <a href="#resultado">1. Resultado final</a>
+  <a href="#diagnostico">2. Diagnóstico inicial</a>
+  <a href="#instalacion">3. Instalación</a>
+  <a href="#configuracion">4. Configuración</a>
+  <a href="#tema">5. Tema Dracula</a>
+  <a href="#iconos">6. Iconos</a>
+  <a href="#kde">7. Integración KDE</a>
+  <a href="#automatizacion">8. Automatización</a>
+  <a href="#restauracion">9. Restauración</a>
+  <a href="#problemas">10. Diagnóstico</a>
+  <a href="#referencias">11. Referencias</a>
+</nav>
+<main>
+<section id="resultado">
+<h2>1. <span>Resultado final</span></h2>
+<figure>
+  <img src="../assets/resultado-final.png" alt="Rofi Dracula Grid terminado en KDE Plasma 6">
+  <figcaption>Resultado validado: buscador centrado, cuadrícula de cinco columnas, selección violeta Dracula e iconos Gruvbox-Plus-Dark.</figcaption>
+</figure>
+<div class="success"><strong>Estado final:</strong> el lanzador abre aplicaciones con <code class="inline">rofi -show drun</code>, muestra iconos y conserva una configuración independiente del tema global de Plasma.</div>
+</section>
+
+<section id="diagnostico">
+<h2>2. <span>Qué corregimos</span></h2>
+<p>La primera ejecución abrió el modo <code class="inline">window</code>, por eso aparecía “window: Type to filter” y no se listaban aplicaciones. El modo correcto para leer archivos <code class="inline">.desktop</code> es <code class="inline">drun</code>.</p>
+<pre><code>rofi -show drun</code></pre>
+<p>Después se activaron los iconos y se sustituyó el tema predeterminado por un archivo Rasi propio. Rofi no copia automáticamente el esquema visual completo de KDE; su configuración vive normalmente en <code class="inline">~/.config/rofi/</code>.</p>
+</section>
+
+<section id="instalacion">
+<h2>3. <span>Instalación segura</span></h2>
+<div class="warning"><strong>Advertencia:</strong> instalar paquetes modifica el sistema y requiere privilegios administrativos. Revise el nombre disponible en sus repositorios antes de confirmar.</div>
+<p>En Arch Linux actual, el paquete oficial se llama <code class="inline">rofi</code> y proporciona compatibilidad Wayland. En instalaciones anteriores o repositorios derivados también puede aparecer <code class="inline">rofi-wayland</code>. El script incluido detecta cuál está disponible.</p>
+<pre><code>sudo pacman -S --needed rofi</code></pre>
+<p>Prueba básica:</p>
+<pre><code>rofi -show drun</code></pre>
+</section>
+
+<section id="configuracion">
+<h2>4. <span>Configuración principal</span></h2>
+<p>El archivo <code class="inline">config.rasi</code> define el modo, iconos, coincidencia difusa, terminal y tema:</p>
+<pre><code>mkdir -p ~/.config/rofi
+cp config.rasi ~/.config/rofi/config.rasi</code></pre>
+<pre><code>configuration {
+    modi: "drun";
+    show-icons: true;
+    icon-theme: "Gruvbox-Plus-Dark";
+    drun-display-format: "{name}";
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+    terminal: "konsole";
+    font: "JetBrains Mono 11";
+}
+
+@theme "dracula-grid"</code></pre>
+</section>
+
+<section id="tema">
+<h2>5. <span>Tema Dracula Grid</span></h2>
+<div class="palette">
+  <div class="swatch" style="background:#282a36;color:#f8f8f2">Fondo<br>#282a36</div>
+  <div class="swatch" style="background:#44475a;color:#f8f8f2">Línea<br>#44475a</div>
+  <div class="swatch" style="background:#bd93f9">Selección<br>#bd93f9</div>
+  <div class="swatch" style="background:#ff79c6">Rosa<br>#ff79c6</div>
+  <div class="swatch" style="background:#8be9fd">Cian<br>#8be9fd</div>
+  <div class="swatch" style="background:#f8f8f2">Texto<br>#f8f8f2</div>
+</div>
+<p>Copie el tema incluido:</p>
+<pre><code>cp themes/dracula-grid.rasi ~/.config/rofi/dracula-grid.rasi</code></pre>
+<p>Las claves visuales son: ventana de 780×520 px, borde violeta, radio de 18 px, cuadrícula 5×4, iconos de 56 px y selección <code class="inline">#bd93f9</code>.</p>
+</section>
+
+<section id="iconos">
+<h2>6. <span>Iconos Gruvbox-Plus-Dark</span></h2>
+<p>Se detectaron varios temas instalados y se eligió el usado en Plasma:</p>
+<pre><code>find /usr/share/icons ~/.local/share/icons \
+  -maxdepth 1 -mindepth 1 -type d -printf '%f\n' 2>/dev/null | sort -u</code></pre>
+<pre><code>icon-theme: "Gruvbox-Plus-Dark";
+show-icons: true;</code></pre>
+<p>Prueba forzada:</p>
+<pre><code>rofi -show drun -show-icons -icon-theme Gruvbox-Plus-Dark</code></pre>
+</section>
+
+<section id="kde">
+<h2>7. <span>Integración con KDE Plasma 6</span></h2>
+<h3>Atajo global recomendado</h3>
+<ol class="steps">
+<li>Abra <strong>Preferencias del sistema → Teclado → Atajos</strong>.</li>
+<li>Añada un elemento de tipo <strong>Comando o script</strong>.</li>
+<li>Use el nombre <strong>Rofi Launcher</strong>.</li>
+<li>Introduzca <code class="inline">rofi -show drun</code>.</li>
+<li>Asigne <strong>Meta + Espacio</strong> y pulse <strong>Aplicar</strong>.</li>
+<li>Si existe conflicto, retire Meta+Espacio de KRunner.</li>
+</ol>
+<h3>Editor del menú KDE</h3>
+<p>Para que el acceso existente del menú abra directamente <code class="inline">drun</code>:</p>
+<pre><code>Programa: rofi
+Argumentos de la línea de órdenes: -show drun</code></pre>
+<div class="note">El Editor del menú modifica el acceso del menú, pero no crea por sí solo un atajo global.</div>
+</section>
+
+<section id="automatizacion">
+<h2>8. <span>Script automatizado</span></h2>
+<p>El paquete incluye <code class="inline">scripts/rofi-dracula-manager.sh</code>. Sus funciones son:</p>
+<ul>
+<li>Comprobar o instalar Rofi mediante pacman.</li>
+<li>Respaldar la configuración antes de modificarla.</li>
+<li>Aplicar Dracula Grid con selección de tema de iconos.</li>
+<li>Enumerar y aplicar temas Rofi instalados.</li>
+<li>Abrir <code class="inline">rofi-theme-selector</code>.</li>
+<li>Probar <code class="inline">drun</code> y restaurar copias.</li>
+</ul>
+<pre><code>chmod +x scripts/rofi-dracula-manager.sh
+./scripts/rofi-dracula-manager.sh</code></pre>
+<div class="warning"><strong>No lo ejecute con sudo.</strong> El script solicita sudo únicamente al instalar paquetes. La configuración se escribe como usuario en su directorio personal.</div>
+</section>
+
+<section id="restauracion">
+<h2>9. <span>Copias y restauración</span></h2>
+<p>Antes de aplicar un tema, el script guarda una copia en:</p>
+<pre><code>~/.local/state/rofi-dracula-kde6/backups/FECHA-HORA/</code></pre>
+<p>La restauración está incluida en el menú. Al restaurar, primero se crea otra copia de la configuración vigente para evitar una pérdida accidental.</p>
+</section>
+
+<section id="problemas">
+<h2>10. <span>Diagnóstico rápido</span></h2>
+<h3>No aparecen aplicaciones</h3>
+<pre><code>rofi -show drun</code></pre>
+<h3>No aparecen iconos</h3>
+<pre><code>rofi -show drun -show-icons -icon-theme Gruvbox-Plus-Dark</code></pre>
+<h3>Ver configuración efectiva</h3>
+<pre><code>rofi -dump-config | grep -E 'show-icons|icon-theme|modi'</code></pre>
+<h3>Validar el tema</h3>
+<pre><code>rofi -no-config -show drun -theme ~/.config/rofi/dracula-grid.rasi</code></pre>
+<h3>El atajo no responde</h3>
+<p>Revise conflictos con KRunner y confirme que el comando del atajo sea exactamente <code class="inline">rofi -show drun</code>.</p>
+</section>
+
+<section id="referencias">
+<h2>11. <span>Referencias técnicas</span></h2>
+<ul>
+<li>Documentación oficial de Rofi: <code class="inline">davatorium.github.io/rofi/</code></li>
+<li>Manual de temas Rasi: <code class="inline">rofi-theme(5)</code></li>
+<li>ArchWiki: artículo “Rofi”</li>
+<li>Paquete oficial Arch Linux: <code class="inline">rofi</code></li>
+<li>Paleta Dracula: fondo #282a36, primer plano #f8f8f2 y violeta #bd93f9.</li>
+</ul>
+<p>Consulte siempre la documentación de su versión instalada con:</p>
+<pre><code>rofi -version
+man rofi
+man rofi-theme</code></pre>
+</section>
+</main>
+</div>
+<footer>Rofi Dracula Grid · KDE Plasma 6 Wayland · Documentación reproducible</footer>
+<script src="script.js"></script>
+</body>
+</html>

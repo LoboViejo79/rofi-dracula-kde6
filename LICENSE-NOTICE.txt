@@ -1,0 +1,2 @@
+Este paquete de documentación y automatización se entrega para uso personal y educativo.
+El tema usa la paleta de colores Dracula. Rofi y los temas de iconos conservan sus licencias respectivas.

@@ -1,0 +1,134 @@
+/*
+ * Dracula Grid para Rofi
+ * KDE Plasma 6 + Wayland
+ */
+
+* {
+    dracula-background:         #282a36;
+    dracula-background-alt:     #343746;
+    dracula-current-line:       #44475a;
+    dracula-foreground:         #f8f8f2;
+    dracula-comment:            #6272a4;
+    dracula-cyan:               #8be9fd;
+    dracula-green:              #50fa7b;
+    dracula-orange:             #ffb86c;
+    dracula-pink:               #ff79c6;
+    dracula-purple:             #bd93f9;
+    dracula-red:                #ff5555;
+    dracula-yellow:             #f1fa8c;
+
+    background-color:           transparent;
+    text-color:                 @dracula-foreground;
+}
+
+window {
+    location:                   center;
+    anchor:                     center;
+    width:                      780px;
+    height:                     520px;
+    background-color:           @dracula-background;
+    border:                     2px;
+    border-color:               @dracula-purple;
+    border-radius:              18px;
+    padding:                    18px;
+}
+
+mainbox {
+    background-color:           transparent;
+    spacing:                    16px;
+    children:                   [ inputbar, message, listview ];
+}
+
+inputbar {
+    background-color:           @dracula-background-alt;
+    text-color:                 @dracula-foreground;
+    border:                     2px;
+    border-color:               @dracula-purple;
+    border-radius:              14px;
+    padding:                    10px 14px;
+    spacing:                    10px;
+    children:                   [ prompt, entry ];
+}
+
+prompt {
+    background-color:           transparent;
+    text-color:                 @dracula-purple;
+    str:                        "";
+}
+
+entry {
+    background-color:           transparent;
+    text-color:                 @dracula-foreground;
+    placeholder:                "Buscar aplicaciones…";
+    placeholder-color:          @dracula-comment;
+    cursor:                     text;
+}
+
+message {
+    background-color:           @dracula-background-alt;
+    border-radius:              10px;
+    padding:                    10px;
+}
+
+textbox {
+    background-color:           transparent;
+    text-color:                 @dracula-foreground;
+}
+
+listview {
+    background-color:           transparent;
+    columns:                    5;
+    lines:                      4;
+    flow:                       horizontal;
+    fixed-height:               true;
+    fixed-columns:              true;
+    spacing:                    10px;
+    scrollbar:                  false;
+    cycle:                      true;
+    dynamic:                    true;
+}
+
+element {
+    background-color:           transparent;
+    text-color:                 @dracula-foreground;
+    orientation:                vertical;
+    border-radius:              12px;
+    padding:                    12px 8px;
+    spacing:                    7px;
+    cursor:                     pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:           transparent;
+    text-color:                 @dracula-foreground;
+}
+
+element selected.normal {
+    background-color:           @dracula-purple;
+    text-color:                 @dracula-background;
+}
+
+element selected.active {
+    background-color:           @dracula-pink;
+    text-color:                 @dracula-background;
+}
+
+element selected.urgent {
+    background-color:           @dracula-red;
+    text-color:                 @dracula-background;
+}
+
+element-icon {
+    background-color:           transparent;
+    size:                       56px;
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+}
+
+element-text {
+    background-color:           transparent;
+    horizontal-align:           0.5;
+    vertical-align:             0.5;
+    text-color:                 inherit;
+}

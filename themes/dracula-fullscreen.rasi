@@ -1,0 +1,33 @@
+/* Dracula fullscreen */
+* {
+    dracula-background: #282a36;
+    dracula-background-alt: #343746;
+    dracula-foreground: #f8f8f2;
+    dracula-purple: #bd93f9;
+    background-color: transparent;
+    text-color: @dracula-foreground;
+}
+
+window {
+    fullscreen: true;
+    background-color: @dracula-background;
+    padding: 24px;
+}
+
+inputbar {
+    background-color: @dracula-background-alt;
+    border-radius: 12px;
+    padding: 12px 16px;
+}
+
+listview {
+    columns: 6;
+    lines: 4;
+    flow: horizontal;
+    scrollbar: false;
+}
+
+element selected.normal {
+    background-color: @dracula-purple;
+    text-color: @dracula-background;
+}
